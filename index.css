@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  body {
+    @apply font-arabic bg-noir-950 text-noir-100 antialiased;
+    direction: rtl;
+  }
+  ::selection {
+    @apply bg-gold-400/30 text-gold-100;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 px-6 py-3 text-sm font-bold text-noir-950 transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-[1.02] active:scale-95;
+  }
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold-400/50 bg-transparent px-6 py-3 text-sm font-bold text-gold-300 transition-all duration-300 hover:border-gold-400 hover:bg-gold-400/10 hover:text-gold-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-noir-300 transition-all duration-200 hover:bg-noir-800 hover:text-gold-300;
+  }
+  .card-luxury {
+    @apply relative overflow-hidden rounded-2xl border border-gold-400/15 bg-gradient-to-b from-noir-800 to-noir-900 transition-all duration-500;
+  }
+  .input-luxury {
+    @apply w-full rounded-xl border border-gold-400/20 bg-noir-900/80 px-4 py-3 text-noir-100 placeholder-noir-500 transition-all duration-200 focus:border-gold-400/60 focus:bg-noir-900 focus:outline-none focus:ring-2 focus:ring-gold-400/20;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #E7C66D 0%, #D4AF37 50%, #876A18 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .shimmer-gold {
+    background: linear-gradient(90deg, #876A18 0%, #D4AF37 25%, #E7C66D 50%, #D4AF37 75%, #876A18 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: #1A1A1A; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+}
+
+html { scroll-behavior: smooth; }
